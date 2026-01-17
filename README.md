@@ -19,6 +19,31 @@ For trademark use, see `TRADEMARKS.md`.
 - **Integrates with Existing Workflows**: @-mention Terragon tools like Slack or GitHub to kick off tasks directly where context already exists.
 - **Real-time Management**: Task status and agent progress stream to your browser in real-time. Browser notifications keep you informed when tasks complete.
 
+## Session Sync
+
+Terragon enables seamless handoff between cloud sandboxes and your local development environment through session synchronization. When using Claude Code as your agent, session data (conversation history and context) is automatically checkpointed and stored in R2.
+
+### How It Works
+
+1. **Automatic Checkpointing**: As agents work in cloud sandboxes, their session data is periodically saved to R2 storage.
+2. **Pull Sessions Locally**: Use the `terry pull` command to fetch session data and switch to the task's branch.
+3. **Resume in Claude Code**: Continue the conversation locally with full context preserved using `claude --resume <sessionId>`.
+
+### Usage
+
+```bash
+# Interactive mode - select from recent tasks
+terry pull
+
+# Pull a specific task by ID
+terry pull <taskId>
+
+# Pull and automatically launch Claude Code
+terry pull <taskId> --resume
+```
+
+This allows you to start a task in the cloud, let the agent make progress, then seamlessly take over locally when you need more control or want to continue the work interactively.
+
 ## Prerequisites
 
 - **Node.js**: v20 or higher
